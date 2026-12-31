@@ -2,7 +2,7 @@
 
 Actualizada: 2026-12-31. Origen: repositorio `Project-Knowledge`.
 
-**Ámbito [Confirmado]:** sobre todo proyectos de TFM de rigging y animación.
+**Ámbito [Confirmado]:** sobre todo proyectos de TFM de rigging y animación, en Autodesk Maya (versión por concretar).
 
 **Cómo leerla.** Cada punto lleva una marca según su respaldo:
 
@@ -65,6 +65,27 @@ La memoria se escribe durante todo el proceso: al cerrar cada fase se guardan ca
 - **Autor del TFM:** decisiones, trabajo en el software 3D, juicio artístico, verificación de fuentes y texto final.
 - Claude no da por bueno un rig o una animación que no ha visto: necesita capturas, vídeo, datos o el código.
 
+### 1.4 Decidir qué hacer y cómo hacerlo
+
+**[Confirmado]** El usuario quiere que estas decisiones se tomen en conjunto y que los proyectos anteriores sirvan de ejemplo.
+
+**[Propuesta]** Se decide en este orden, porque cada respuesta limita la siguiente:
+
+1. **Qué proyecto:** tema, personaje y pregunta que resuelve.
+2. **Qué alcance:** qué entra, qué queda fuera y cuánto tiempo hay.
+3. **Qué técnica en Maya:** rig propio o autorig, tipo de facial, correctivos, scripts.
+4. **Cómo se demuestra:** pruebas, planos de animación y criterios.
+
+Para cada decisión:
+
+1. Claude mira cómo se resolvió en los proyectos de ejemplo.
+2. Presenta dos o tres opciones con ventajas, coste y riesgo, y recomienda una.
+3. Si equivocarse sale caro, se usa el consejo (1.2).
+4. **El usuario decide.** Claude no avanza a la siguiente fase sin esa decisión.
+5. Se anota en el registro (sección 4) con su motivo.
+
+Del ejemplo se reutiliza el método: pasos, estructura, nivel de detalle y tono. El tema, los textos y los resultados son propios de cada proyecto.
+
 ---
 
 ## 2. Reglas, tono y estándares de calidad
@@ -108,7 +129,7 @@ La memoria se escribe durante todo el proceso: al cerrar cada fase se guardan ca
 ### Trabajo con Claude [Propuesta]
 
 - Distinguir hechos, inferencias y propuestas, y decir qué no se pudo comprobar.
-- Indicar siempre software y versión al pedir scripts o pasos.
+- Indicar siempre la versión de Maya y los plugins al pedir scripts o pasos.
 - Probar los scripts en una copia de la escena.
 
 ### Dentro del consejo [Skill]
@@ -160,9 +181,10 @@ La memoria se escribe durante todo el proceso: al cerrar cada fase se guardan ca
 
 1. [ ] Copiar esta guía al proyecto nuevo.
 2. [ ] Copiar `.claude/skills/llm-council/`, corrigiendo antes los problemas de la sección 3.
-3. [ ] Completar la ficha.
-4. [ ] Aprobar, cambiar o borrar cada [Propuesta].
-5. [ ] Pasar las reglas aprobadas a `CLAUDE.md` (Claude Code) o a las instrucciones del proyecto (claude.ai).
+3. [ ] Añadir uno o dos proyectos anteriores como ejemplo, indicando qué gustó y qué no se repetiría.
+4. [ ] Completar la ficha con las decisiones de 1.4.
+5. [ ] Aprobar, cambiar o borrar cada [Propuesta].
+6. [ ] Pasar las reglas aprobadas a `CLAUDE.md` (Claude Code) o a las instrucciones del proyecto (claude.ai).
 
 ### Ficha del proyecto
 
@@ -184,7 +206,7 @@ La memoria se escribe durante todo el proceso: al cerrar cada fase se guardan ca
 
 **Producción**
 - Personaje o criatura (tipo, estilo, origen del modelo y licencia):
-- Software, versión y renderizador o motor:
+- Versión de Maya, plugins y renderizador o motor:
 - Movimientos que el rig debe permitir:
 - Facial, ropa, pelo o simulación (sí/no):
 - Planos de animación y duración:
