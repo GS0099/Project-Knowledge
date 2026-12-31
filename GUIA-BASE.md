@@ -1,6 +1,8 @@
-# Guía base de trabajo con Claude
+# Guía base de trabajo con Claude: TFM de rigging y animación
 
 Actualizada: 2026-12-31. Origen: repositorio `Project-Knowledge`.
+
+**Ámbito [Confirmado]:** sobre todo proyectos de TFM de rigging y animación.
 
 **Cómo leerla.** Cada punto lleva una marca según su respaldo:
 
@@ -8,7 +10,7 @@ Actualizada: 2026-12-31. Origen: repositorio `Project-Knowledge`.
 - **[Skill]**: lo exige la skill `llm-council`. Es de su autor y solo aplica al usarla.
 - **[Propuesta]**: sugerencia de Claude, aún sin aprobar. Acéptala, cámbiala o bórrala.
 
-**Fuentes:** el único archivo del repositorio (`.claude/skills/llm-council/SKILL.md`), su único commit y las dos sesiones anteriores de Claude Code. No había `CLAUDE.md`, instrucciones de proyecto ni memorias guardadas. Los chats y proyectos de claude.ai no se pudieron consultar.
+**Fuentes:** el único archivo del repositorio (`.claude/skills/llm-council/SKILL.md`), su único commit y las dos sesiones anteriores de Claude Code. No había `CLAUDE.md`, instrucciones de proyecto ni memorias guardadas. Los chats y proyectos de claude.ai no se pudieron consultar. En lo revisado no había material de rigging, animación ni TFM: todo lo específico de ese ámbito es [Propuesta]. **La normativa de la universidad y las indicaciones del tutor mandan siempre sobre esta guía.**
 
 ---
 
@@ -39,14 +41,29 @@ Instalado, pero sin ningún uso en las sesiones revisadas.
 
 Sirve cuando equivocarse sale caro. No sirve para datos con una sola respuesta, resúmenes ni encargos de redacción.
 
-### 1.3 Ciclo general para cualquier tarea [Propuesta]
+### 1.3 Flujo de un TFM de rigging y animación [Propuesta]
 
-1. **Encargo:** objetivo, destinatario, formato y criterio de «terminado».
-2. **Contexto:** Claude revisa los archivos antes de preguntar.
-3. **Decisión:** si hay alternativas con consecuencias, se usa el consejo.
-4. **Ejecución:** en una rama de trabajo.
-5. **Verificación:** se comprueba el resultado real, no solo que el comando terminó.
-6. **Cierre:** qué se hizo, qué falta y qué decisiones nuevas pasan a la sección 3.
+Cada fase se cierra con su comprobación antes de pasar a la siguiente.
+
+| Fase | Trabajo | Se cierra cuando |
+|---|---|---|
+| 1. Marco | Normativa, rúbrica, fechas, software y versión | La ficha (sección 4) está completa |
+| 2. Propuesta | Problema, pregunta u objetivo, alcance y aportación | El tutor la valida |
+| 3. Estado del arte | Técnicas, herramientas y producciones comparables | Cada fuente está leída y registrada, y justifica el enfoque |
+| 4. Diseño | Requisitos de movimiento, referencias y criterios de evaluación | Se sabe qué debe hacer el rig y cómo se medirá |
+| 5. Prototipo | Rig mínimo de la zona de mayor riesgo | La solución técnica funciona en pequeño |
+| 6. Rig | Esqueleto, controles, skinning, correctivos y facial si procede | Supera las pruebas de la sección 2 |
+| 7. Animación | Bloqueo, spline, pulido y revisión | Los planos demuestran lo que el TFM afirma |
+| 8. Evaluación | Pruebas con los criterios de la fase 4 | Hay resultados, incluidos los desfavorables |
+| 9. Memoria y defensa | Redacción final, figuras, vídeo y presentación | Cumple normativa y rúbrica |
+
+La memoria se escribe durante todo el proceso: al cerrar cada fase se guardan capturas, decisiones, problemas y versiones del archivo.
+
+**Reparto del trabajo**
+
+- **Claude:** estructura, revisión de textos, scripts, planes de prueba, comparación de alternativas y preguntas de tribunal.
+- **Autor del TFM:** decisiones, trabajo en el software 3D, juicio artístico, verificación de fuentes y texto final.
+- Claude no da por bueno un rig o una animación que no ha visto: necesita capturas, vídeo, datos o el código.
 
 ---
 
@@ -60,12 +77,39 @@ Sirve cuando equivocarse sale caro. No sirve para datos con una sola respuesta, 
 - [Propuesta] Responder en el idioma del mensaje.
 - [Propuesta] Ser directo y claro, empezar por el resultado y explicar los tecnicismos necesarios.
 
-### Calidad
+### Memoria académica [Propuesta]
 
-- [Propuesta] Distinguir hechos, inferencias y propuestas. No rellenar huecos con suposiciones.
-- [Propuesta] Citar la fuente de datos y materiales externos.
-- [Propuesta] Decir expresamente qué no se pudo comprobar o completar.
-- [Propuesta] Hacer solo lo pedido y ofrecer las ampliaciones aparte.
+- Registro formal, claro y consistente, con la norma de citación que exija la universidad.
+- Ninguna referencia inventada. Toda cita se comprueba en la fuente original; si no se puede, se marca «pendiente de verificar».
+- Cada afirmación se apoya en una fuente, una prueba propia o se presenta como opinión.
+- Objetivos, metodología, resultados y conclusiones se corresponden uno a uno.
+- Las decisiones técnicas se justifican frente a una alternativa: «se eligió X en lugar de Y porque…».
+- Terminología única: cada término en inglés (skinning, IK/FK, blendshape) se define una vez y se usa siempre igual.
+- El uso de IA se declara según la normativa del centro.
+
+### Rig [Propuesta]
+
+- Nomenclatura y jerarquía coherentes, con lado y función en el nombre.
+- Controles con transformaciones a cero en la pose inicial y canales no usados bloqueados.
+- Deformación probada en poses extremas: hombros, codos, muñecas, cadera, rodillas y cuello.
+- Cambio IK/FK sin saltos, si el rig lo incluye.
+- Escala global sin roturas ni dobles transformaciones.
+- Rendimiento medido en fps, indicando equipo y escena.
+- Si se exporta a un motor, prueba de ida completa: escala, ejes, huesos y animación.
+- Prueba de uso por otra persona que no haya construido el rig.
+
+### Animación [Propuesta]
+
+- Referencia identificada para cada acción.
+- Poses, silueta, peso, arcos y ritmo revisados antes de pulir curvas.
+- Sin deslizamiento de pies, penetraciones ni saltos no intencionados.
+- Cada plano tiene una función en el TFM: demostrar una capacidad del rig o responder a un objetivo.
+
+### Trabajo con Claude [Propuesta]
+
+- Distinguir hechos, inferencias y propuestas, y decir qué no se pudo comprobar.
+- Indicar siempre software y versión al pedir scripts o pasos.
+- Probar los scripts en una copia de la escena.
 
 ### Dentro del consejo [Skill]
 
@@ -99,6 +143,15 @@ Sirve cuando equivocarse sale caro. No sirve para datos con una sola respuesta, 
 - [Skill] Revisar sin anonimizar: se juzga al autor y no el argumento.
 - [Skill] Usar el consejo para preguntas triviales.
 - [Propuesta] Instalar material externo sin leerlo entero antes.
+- [Propuesta] Abarcar demasiado: un rig acotado y evaluado vale más que uno completo sin validar.
+- [Propuesta] Empezar el rig sin saber qué movimientos debe permitir.
+- [Propuesta] Cambiar topología o proporciones con el skinning avanzado.
+- [Propuesta] Dejar la memoria para el final y perder las evidencias del proceso.
+- [Propuesta] Escribir un manual del software en vez de explicar decisiones y resultados.
+- [Propuesta] Concluir que el rig es «eficiente» o «intuitivo» sin haberlo medido.
+- [Propuesta] Usar modelos, rigs o captura de movimiento sin revisar licencia ni acreditar autoría.
+- [Propuesta] Sobrescribir el único archivo de escena en vez de guardar versiones.
+- [Propuesta] Subir a un repositorio público material inédito o de terceros.
 - [Propuesta] Dejar decisiones solo en el chat.
 
 ---
@@ -114,17 +167,45 @@ Sirve cuando equivocarse sale caro. No sirve para datos con una sola respuesta, 
 ### Ficha del proyecto
 
 ```markdown
-- Proyecto:
-- Objetivo:
-- Público o destinatario:
-- Entregables y formato:
-- Idioma y tono:
-- Ejemplos de referencia (buenos y malos):
-- Criterio de «terminado»:
-- Límites (qué no hacer):
-- Qué puede hacer Claude sin preguntar:
+**Académico**
+- Título provisional:
+- Universidad, máster y tutor:
+- Normativa y rúbrica (adjuntar):
+- Extensión, idioma y norma de citación:
+- Política sobre uso de IA:
+- Fechas: propuesta / borrador / depósito / defensa:
+
+**Investigación**
+- Problema:
+- Pregunta u objetivo general:
+- Objetivos específicos:
+- Aportación propia:
+- Fuera de alcance:
+
+**Producción**
+- Personaje o criatura (tipo, estilo, origen del modelo y licencia):
+- Software, versión y renderizador o motor:
+- Movimientos que el rig debe permitir:
+- Facial, ropa, pelo o simulación (sí/no):
+- Planos de animación y duración:
+
+**Evaluación y entrega**
+- Criterios y método de prueba:
+- Personas que probarán el rig:
+- Entregables (memoria, rig, vídeo, scripts):
+
+**Trabajo con Claude**
+- Qué puede hacer sin preguntar:
 - Qué requiere aprobación:
 ```
+
+### Encargos listos para usar [Propuesta]
+
+- «Con esta ficha y esta rúbrica, dime qué falta o qué es demasiado amplio en mi propuesta.»
+- «Comprueba que cada objetivo tiene metodología, resultado y conclusión. Haz una tabla con los huecos.»
+- «Crea un plan de pruebas para este rig a partir de los movimientos requeridos.»
+- «Consulta al consejo (`llm-council`): ¿rig propio desde cero o autorig modificado para este TFM?»
+- «Actúa como tribunal: hazme diez preguntas difíciles sobre esta memoria, de una en una.»
 
 ### Registro de decisiones
 
